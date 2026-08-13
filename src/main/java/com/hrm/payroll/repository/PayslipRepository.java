@@ -9,12 +9,11 @@ import java.util.Optional;
 
 public interface PayslipRepository extends JpaRepository<Payslip, Long> {
 
-    List<Payslip> findByEmployeeId(Long employeeId);
+	List<Payslip> findByEmployeeId(Long employeeId);
 
-    Optional<Payslip> findByEmployeeIdAndPayPeriod(
-            Long employeeId,
-            String payPeriod
-    );
+	Optional<Payslip> findByEmployeeIdAndPayPeriod(Long employeeId, String payPeriod);
 
-    List<Payslip> findByStatus(PayslipStatus status);
+	List<Payslip> findByStatus(PayslipStatus status);
+
+	boolean existsByEmployeeIdAndPayPeriod(Long employeeId, String payPeriod);
 }
